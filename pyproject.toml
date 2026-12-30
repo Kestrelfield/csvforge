@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvforge"
+version = "0.2.0"
+description = "Convert messy CSVs into a clean, typed SQLite database with a data-quality report."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "csvforge contributors" }]
+keywords = ["csv", "sqlite", "etl", "data-quality", "cli", "type-inference"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Database",
+    "Topic :: Utilities",
+]
+
+# The free tier is stdlib-only. The only runtime dependency anywhere in
+# csvforge is openpyxl, and only for Pro .xlsx import (the xlsx format is
+# a zipped XML bundle — not realistically parseable with the stdlib).
+# It lives in the `pro` extra so free installs stay dependency-free.
+[project.optional-dependencies]
+pro = ["openpyxl>=3.1"]
+
+[project.scripts]
+csvforge = "csvforge.cli:main"
+
+[project.urls]
+Homepage = "https://pypi.org/project/csvforge/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
