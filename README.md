@@ -83,6 +83,9 @@ The free CLI above is complete and MIT-licensed. **csvforge Pro** ($15,
 one-time, license key) adds the features built for handing data to
 clients:
 
+**Get Pro: https://payhip.com/b/S21yr** — license key delivered to your
+purchase email after checkout.
+
 - **Multi-sheet Excel (.xlsx) import** — every sheet becomes a typed
   table (`<file>_<sheet>`), same inference and quality report as CSV.
 - **Fuzzy-duplicate detection** — near-matches (typos, case changes,
